@@ -17,8 +17,6 @@ an internal training and assessment platform built during my internship at olive
 - **progress at a glance:** track each employee and review their assignments.
 - **automatic certificates:** no manual paperwork once someone finishes.
 
-![Olive Crypto Systems](assets/about/ifeelgood.webp)
-
 ![Login](assets/olive/login.webp)
 
 ![Register](assets/olive/register.webp)
