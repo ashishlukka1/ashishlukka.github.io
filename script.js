@@ -64,7 +64,7 @@
   onScroll();
 
   /* Copy email */
-  var mail = document.getElementById("cp-mail");
+  var mailLinks = document.querySelectorAll("#cp-mail, [data-copy-email]");
   var toast = document.getElementById("cp-copied-toast");
   var toastTimer;
 
@@ -85,7 +85,7 @@
     }
   }
 
-  if (mail) {
+  mailLinks.forEach(function (mail) {
     mail.addEventListener("click", function (e) {
       e.preventDefault();
       copyEmail();
@@ -96,7 +96,7 @@
         copyEmail();
       }
     });
-  }
+  });
 
   /* Project modal */
   var modal = document.getElementById("cp-modal");
@@ -363,16 +363,54 @@
   }
 
   document.querySelectorAll("[data-readme]").forEach(function (card) {
-    card.addEventListener("click", function () {
-      openModal(card);
-    });
+    function openProject() {
+      var url = card.getAttribute("data-github");
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
+    }
+    card.addEventListener("click", openProject);
     card.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openModal(card);
+        openProject();
       }
     });
   });
+
+  /* Highradius tenure */
+  var highradiusDuration = document.getElementById("cp-highradius-duration");
+
+  function updateHighradiusDuration() {
+    if (!highradiusDuration) return;
+    var start = new Date(2026, 11, 1);
+    var now = new Date();
+
+    if (now < start) {
+      highradiusDuration.textContent = "starts dec 2026";
+      return;
+    }
+
+    var months =
+      (now.getFullYear() - start.getFullYear()) * 12 +
+      (now.getMonth() - start.getMonth());
+    var anchor = new Date(start.getTime());
+    anchor.setMonth(anchor.getMonth() + months);
+
+    if (anchor > now) {
+      months--;
+      anchor = new Date(start.getTime());
+      anchor.setMonth(anchor.getMonth() + months);
+    }
+
+    var days = Math.floor((now - anchor) / 86400000);
+    var parts = [];
+    if (months > 0) parts.push(months + (months === 1 ? " month" : " months"));
+    if (days > 0 || months === 0)
+      parts.push(days + (days === 1 ? " day" : " days"));
+
+    highradiusDuration.textContent = parts.join(", ");
+  }
+
+  updateHighradiusDuration();
 
   if (modal) {
     modal.querySelectorAll("[data-modal-close]").forEach(function (el) {
