@@ -195,22 +195,6 @@ a {
   text-decoration: underline;
 }
 
-.cp-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: 1.5rem;
-}
-
-.cp-tags span {
-  background: var(--cp-tag-bg);
-  color: var(--cp-tag-text);
-  padding: 0.15rem 1.1rem;
-  font-size: 15px;
-  font-weight: 500;
-  border-radius: 999px;
-}
-
 /* Experience timeline */
 .cp-timeline {
   position: relative;
@@ -857,11 +841,6 @@ body.cp-modal-locked {
 
   .cp-paper-badge {
     font-size: 12px;
-  }
-
-  .cp-tags span {
-    font-size: 13px;
-    padding: 0.2rem 0.9rem;
   }
 
   .cp-modal {
