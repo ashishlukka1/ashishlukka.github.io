@@ -12,7 +12,7 @@
       content="Ashish Lukka - information technology student and web developer. Projects, experience, and contact."
     />
     <title>Ashish Lukka</title>
-    <link rel="stylesheet" href="styles.css?v=12" />
+    <link rel="stylesheet" href="styles.css?v=13" />
     <script>
       try {
         var t = localStorage.getItem("theme");
@@ -21,15 +21,21 @@
     </script>
   </head>
   <body id="top">
-    <button
-      class="cp-theme-toggle"
-      id="cp-theme-toggle"
-      type="button"
-      aria-label="Toggle dark mode"
-      title="Toggle theme"
-    >
-      &#127744;
-    </button>
+    <div class="cp-topbar">
+      <span class="cp-views" id="cp-views" hidden>
+        <span id="cp-views-count">0</span>
+        <span class="cp-views-sep" aria-hidden="true">|</span>
+      </span>
+      <button
+        class="cp-theme-toggle"
+        id="cp-theme-toggle"
+        type="button"
+        aria-label="Toggle theme"
+        title="Toggle theme"
+      >
+        <span id="cp-theme-label">dark</span>
+      </button>
+    </div>
     <div class="cp-page">
       <aside class="cp-sidebar">
         <a href="#top" class="cp-name">ashish lukka</a>
@@ -395,6 +401,6 @@
     </div>
     -->
 
-    <script src="script.js?v=11"></script>
+    <script src="script.js?v=12"></script>
   </body>
 </html>

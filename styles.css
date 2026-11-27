@@ -70,38 +70,53 @@ a {
   text-decoration: none;
 }
 
-/* Theme toggle */
-.cp-theme-toggle {
+/* Top bar: viewer count + theme toggle */
+.cp-topbar {
   position: fixed;
-  top: 1rem;
-  right: 1rem;
+  top: 2.5rem;
+  right: 2rem;
   z-index: 900;
-  width: 40px;
-  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.cp-views {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.45rem;
+  color: var(--cp-dim);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.cp-views[hidden] {
+  display: none;
+}
+
+.cp-theme-toggle {
   padding: 0;
-  font-size: 20px;
+  background: none;
+  border: none;
+  color: var(--cp-dim);
+  font-family: var(--cp-font);
+  font-size: 14px;
   line-height: 1;
-  background: var(--cp-surface);
-  border: 1px solid var(--cp-border);
-  border-radius: 50%;
+  white-space: nowrap;
   cursor: pointer;
-  transition:
-    transform 300ms ease,
-    border-color 120ms ease,
-    background 120ms ease;
+  transition: color 120ms ease;
 }
 
 .cp-theme-toggle:hover {
-  transform: rotate(180deg);
-  border-color: var(--cp-accent);
+  color: var(--cp-bright);
 }
 
 .cp-theme-toggle:focus-visible {
   outline: 2px solid var(--cp-tag-text);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 /* Sidebar */
@@ -776,6 +791,11 @@ body.cp-modal-locked {
     grid-template-columns: 1fr;
     font-size: 16px;
     line-height: 26px;
+  }
+
+  .cp-topbar {
+    top: 1.5rem;
+    right: 1.5rem;
   }
 
   .cp-sidebar {
