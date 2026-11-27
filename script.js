@@ -5,7 +5,12 @@
 
   /* Theme toggle */
   var themeToggle = document.getElementById("cp-theme-toggle");
+  var themeLabel = document.getElementById("cp-theme-label");
   var rootEl = document.documentElement;
+
+  function currentTheme() {
+    return rootEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
 
   function applyTheme(theme) {
     if (theme === "dark") {
@@ -13,17 +18,56 @@
     } else {
       rootEl.removeAttribute("data-theme");
     }
+    var target = theme === "dark" ? "light" : "dark";
+    if (themeLabel) themeLabel.textContent = target;
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-label", "Switch to " + target + " theme");
+    }
   }
 
   if (themeToggle) {
+    applyTheme(currentTheme());
     themeToggle.addEventListener("click", function () {
-      var next =
-        rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      var next = currentTheme() === "dark" ? "light" : "dark";
       applyTheme(next);
       try {
         localStorage.setItem("theme", next);
       } catch (e) {}
     });
+  }
+
+  /* Unique viewer count (counts each browser once) */
+  var viewsEl = document.getElementById("cp-views");
+  var viewsCountEl = document.getElementById("cp-views-count");
+
+  if (viewsEl && viewsCountEl) {
+    var counted = false;
+    try {
+      counted = localStorage.getItem("cp-view-counted") === "1";
+    } catch (e) {}
+
+    var endpoint =
+      "https://abacus.jasoncameron.dev/" +
+      (counted ? "get/" : "hit/") +
+      "ashishlukka-github-io/views";
+
+    fetch(endpoint)
+      .then(function (response) {
+        if (!response.ok) throw new Error("view counter unavailable");
+        return response.json();
+      })
+      .then(function (data) {
+        var value = Number(data && data.value);
+        if (!isFinite(value) || value < 0) return;
+        viewsCountEl.textContent = value.toLocaleString();
+        viewsEl.hidden = false;
+        if (!counted) {
+          try {
+            localStorage.setItem("cp-view-counted", "1");
+          } catch (e) {}
+        }
+      })
+      .catch(function () {});
   }
 
   /* Show more / less */
